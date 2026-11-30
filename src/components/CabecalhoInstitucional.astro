@@ -12,12 +12,23 @@ const navegacao = [
 ---
 
 <header id="cabecalho-institucional" class="fixed inset-x-0 top-0 z-40 px-4 pt-4 transition-transform duration-300 ease-out will-change-transform sm:px-5">
-  <div class="limite-pagina vidro-liquido overflow-hidden rounded-[2rem]">
+  <div class="limite-pagina vidro-liquido overflow-hidden rounded-[3rem]">
     <div class="flex min-h-20 items-center justify-between gap-6 px-5 py-3 sm:px-7">
       <MarcaEscola />
 
-      <nav class="hidden items-center gap-7 lg:flex" aria-label="Navegação principal">
-        {navegacao.map((item) => <a class="text-base font-bold text-tinta/80 transition duration-300 ease-out hover:text-verde-700" href={item.destino}>{item.texto}</a>)}
+      <nav id="menu-desktop" class="relative hidden items-center gap-1 p-1 lg:flex" aria-label="Navegação principal">
+        <span id="indicador-pilula" class="pilula-ativa opacity-0" aria-hidden="true"></span>
+        {navegacao.map((item, index) => (
+          <a
+            class:list={[
+              "link-menu relative z-10 rounded-full px-4 py-2 text-sm font-bold transition-colors duration-200",
+              index === 0 ? "text-tinta" : "text-tinta/70 hover:text-tinta"
+            ]}
+            href={item.destino}
+          >
+            {item.texto}
+          </a>
+        ))}
       </nav>
 
       <div class="flex items-center gap-2">
@@ -86,4 +97,63 @@ const navegacao = [
     iconeAbrir?.classList.remove('hidden');
     iconeFechar?.classList.add('hidden');
   }));
+
+  // Lógica da pílula líquida deslizante
+  const navDesktop = document.querySelector<HTMLElement>('#menu-desktop');
+  const pilula = document.querySelector<HTMLElement>('#indicador-pilula');
+  const links = document.querySelectorAll<HTMLAnchorElement>('.link-menu');
+
+  function moverPilulaPara(el: HTMLElement | null) {
+    if (!el || !pilula || !navDesktop) return;
+    const navRect = navDesktop.getBoundingClientRect();
+    const elRect = el.getBoundingClientRect();
+    pilula.style.left = `${elRect.left - navRect.left}px`;
+    pilula.style.width = `${elRect.width}px`;
+    pilula.style.opacity = '1';
+  }
+
+  let linkAtivo: HTMLAnchorElement | null = links[0] || null;
+
+  // Inicializa a pílula no primeiro item
+  if (linkAtivo) {
+    moverPilulaPara(linkAtivo);
+  }
+
+  links.forEach((link) => {
+    link.addEventListener('mouseenter', () => moverPilulaPara(link));
+    link.addEventListener('click', () => {
+      linkAtivo = link;
+      links.forEach((l) => l.classList.replace('text-tinta', 'text-tinta/70'));
+      link.classList.replace('text-tinta/70', 'text-tinta');
+      moverPilulaPara(link);
+    });
+  });
+
+  navDesktop?.addEventListener('mouseleave', () => {
+    if (linkAtivo) {
+      moverPilulaPara(linkAtivo);
+    }
+  });
+
+  // Atualiza a pílula conforme o usuário rola a página pelas seções
+  const secoes = Array.from(links).map((link) => {
+    const id = link.getAttribute('href');
+    return id && id.startsWith('#') ? document.querySelector<HTMLElement>(id) : null;
+  });
+
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY + 180;
+    secoes.forEach((secao, i) => {
+      if (secao) {
+        const topo = secao.offsetTop;
+        const altura = secao.offsetHeight;
+        if (scrollY >= topo && scrollY < topo + altura) {
+          linkAtivo = links[i];
+          links.forEach((l) => l.classList.replace('text-tinta', 'text-tinta/70'));
+          linkAtivo?.classList.replace('text-tinta/70', 'text-tinta');
+          moverPilulaPara(linkAtivo);
+        }
+      }
+    });
+  }, { passive: true });
 </script>
