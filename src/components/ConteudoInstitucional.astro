@@ -16,32 +16,32 @@ const estrutura = [
 ];
 
 const cursos = [
-  { titulo: 'Administração', descricao: 'Formação em gestão, negócios, organização de processos e empreendedorismo.', aprende: 'Gestão financeira, marketing, pessoas e processos organizacionais.', atua: 'Empresas, comércio, serviços e iniciativas empreendedoras.', imagem: '/assets/cursos/administracao.webp', Icone: BriefcaseBusiness, cor: 'text-azul', fundoIcone: 'bg-azul-claro' },
-  { titulo: 'Guia de Turismo', descricao: 'Formação em cultura, hospitalidade, orientação de visitantes e experiências turísticas.', aprende: 'Roteiros, patrimônio cultural, atendimento e hospitalidade.', atua: 'Agências, meios de hospedagem, eventos e atrativos turísticos.', imagem: '/assets/cursos/guia-turismo.webp', Icone: Compass, cor: 'text-verde-700', fundoIcone: 'bg-verde-100' },
-  { titulo: 'Segurança Cibernética', descricao: 'Formação em tecnologia, proteção de sistemas, redes e segurança da informação.', aprende: 'Redes, proteção de dados, sistemas e práticas de segurança digital.', atua: 'Suporte de TI, redes, proteção de dados e segurança da informação.', imagem: '/assets/cursos/seguranca-cibernetica.webp', Icone: ShieldCheck, cor: 'text-[#a56b00]', fundoIcone: 'bg-[#fff3bd]' },
-  { titulo: 'Segurança do Trabalho', descricao: 'Formação em prevenção de riscos, saúde ocupacional e segurança nos ambientes de trabalho.', aprende: 'Prevenção de riscos, normas, saúde ocupacional e primeiros cuidados.', atua: 'Indústrias, empresas, obras, serviços e setores de prevenção.', imagem: '/assets/cursos/seguranca-trabalho.webp', Icone: HardHat, cor: 'text-[#c63226]', fundoIcone: 'bg-[#ffe5e1]' },
+  { titulo: 'Administração', descricao: 'Formação em gestão, negócios, organização de processos e empreendedorismo.', aprende: 'Gestão financeira, marketing, pessoas e processos organizacionais.', atua: 'Empresas, comércio, serviços e iniciativas empreendedoras.', imagem: '/assets/cursos/administracao-900.webp', Icone: BriefcaseBusiness, cor: 'text-azul', fundoIcone: 'bg-azul-claro' },
+  { titulo: 'Guia de Turismo', descricao: 'Formação em cultura, hospitalidade, orientação de visitantes e experiências turísticas.', aprende: 'Roteiros, patrimônio cultural, atendimento e hospitalidade.', atua: 'Agências, meios de hospedagem, eventos e atrativos turísticos.', imagem: '/assets/cursos/guia-turismo-900.webp', Icone: Compass, cor: 'text-verde-700', fundoIcone: 'bg-verde-100' },
+  { titulo: 'Segurança Cibernética', descricao: 'Formação em tecnologia, proteção de sistemas, redes e segurança da informação.', aprende: 'Redes, proteção de dados, sistemas e práticas de segurança digital.', atua: 'Suporte de TI, redes, proteção de dados e segurança da informação.', imagem: '/assets/cursos/seguranca-cibernetica-900.webp', Icone: ShieldCheck, cor: 'text-[#a56b00]', fundoIcone: 'bg-[#fff3bd]' },
+  { titulo: 'Segurança do Trabalho', descricao: 'Formação em prevenção de riscos, saúde ocupacional e segurança nos ambientes de trabalho.', aprende: 'Prevenção de riscos, normas, saúde ocupacional e primeiros cuidados.', atua: 'Indústrias, empresas, obras, serviços e setores de prevenção.', imagem: '/assets/cursos/seguranca-trabalho-900.webp', Icone: HardHat, cor: 'text-[#c63226]', fundoIcone: 'bg-[#ffe5e1]' },
 ];
 ---
 
-<section id="informacoes" data-reveal class="scroll-mt-8 bg-white px-5 py-20">
+<section id="informacoes" class="scroll-mt-8 bg-white px-5 py-20">
   <div class="limite-pagina">
     <div class="grid gap-10 lg:grid-cols-[1.1fr_.9fr] lg:items-end">
-      <div>
+      <div data-reveal>
         <p class="rotulo-secao">A escola</p>
         <h2 class="max-w-3xl font-display text-4xl font-extrabold leading-[1.04] sm:text-5xl">Educação profissional que conecta a serra.</h2>
         <p class="mt-5 max-w-2xl text-neutro">Inaugurada em 2017 em Palmácia, a EEEP Maria Giselda Coelho Teixeira atende estudantes de Palmácia, Pacoti e Guaramiranga, além de acolher jovens de áreas próximas de Redenção e Maranguape.</p>
         <p class="mt-3 max-w-2xl text-neutro">O nome homenageia a professora Maria Giselda Coelho Teixeira, pioneira da educação em Palmácia e referência por sua dedicação ao magistério.</p>
       </div>
 
-      <div class="grid grid-cols-2 gap-3">
-        <div class="min-h-32 rounded-2xl bg-verde-950 p-5 text-white"><p class="text-sm font-bold text-white/75">Mais de</p><strong class="mt-1 block font-display text-4xl leading-none font-extrabold">500</strong><span class="mt-2 block text-sm text-white/70">estudantes todos os dias</span></div>
+      <div data-reveal-group class="grid grid-cols-2 gap-3">
+        <div class="min-h-32 rounded-2xl bg-verde-950 p-5 text-white"><p class="text-sm font-bold text-white/75">Mais de</p><strong data-contar="500" class="mt-1 block font-display text-4xl leading-none font-extrabold tabular-nums">500</strong><span class="mt-2 block text-sm text-white/70">estudantes todos os dias</span></div>
         <div class="min-h-32 rounded-2xl bg-verde-100 p-5 text-verde-950"><p class="text-sm font-bold text-verde-950/70">Desde</p><strong class="mt-1 block font-display text-4xl leading-none font-extrabold">2017</strong><span class="mt-2 block text-sm text-verde-950/70">de educação profissional</span></div>
-        <div class="min-h-32 rounded-2xl bg-azul-claro p-5 text-tinta"><p class="text-sm font-bold text-tinta/65">Dispõe de</p><strong class="mt-1 block font-display text-4xl leading-none font-extrabold">4</strong><span class="mt-2 block text-sm text-tinta/65">cursos técnicos</span></div>
-        <div id="agenda" class="scroll-mt-8 min-h-32 rounded-2xl bg-amarelo p-5 text-tinta"><p class="text-sm font-bold text-tinta/65">Com</p><strong class="mt-1 block font-display text-4xl leading-none font-extrabold">12</strong><span class="mt-2 block text-sm leading-snug text-tinta/70">turmas da 1ª à 3ª série do ensino médio</span></div>
+        <div class="min-h-32 rounded-2xl bg-azul-claro p-5 text-tinta"><p class="text-sm font-bold text-tinta/65">Dispõe de</p><strong data-contar="4" class="mt-1 block font-display text-4xl leading-none font-extrabold tabular-nums">4</strong><span class="mt-2 block text-sm text-tinta/65">cursos técnicos</span></div>
+        <div id="agenda" class="scroll-mt-8 min-h-32 rounded-2xl bg-amarelo p-5 text-tinta"><p class="text-sm font-bold text-tinta/65">Com</p><strong data-contar="12" class="mt-1 block font-display text-4xl leading-none font-extrabold tabular-nums">12</strong><span class="mt-2 block text-sm leading-snug text-tinta/70">turmas da 1ª à 3ª série do ensino médio</span></div>
       </div>
     </div>
 
-    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div data-reveal-group class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       <article class="group rounded-2xl border border-tinta/10 p-5 transition duration-200 hover:-translate-y-1 hover:border-verde-700/35 hover:shadow-[0_14px_30px_rgba(7,59,49,.10)]"><Clock3 class="text-verde-700 transition duration-200 group-hover:scale-110" size={23} /><h3 class="mt-4 font-display text-lg font-extrabold">Tempo integral</h3><p class="mt-1 text-sm text-neutro">Uma rotina voltada à formação completa.</p></article>
       <article class="group rounded-2xl border border-tinta/10 p-5 transition duration-200 hover:-translate-y-1 hover:border-verde-700/35 hover:shadow-[0_14px_30px_rgba(7,59,49,.10)]"><GraduationCap class="text-verde-700 transition duration-200 group-hover:scale-110" size={23} /><h3 class="mt-4 font-display text-lg font-extrabold">Ensino médio</h3><p class="mt-1 text-sm text-neutro">Base comum integrada à formação técnica.</p></article>
       <article class="group rounded-2xl border border-tinta/10 p-5 transition duration-200 hover:-translate-y-1 hover:border-verde-700/35 hover:shadow-[0_14px_30px_rgba(7,59,49,.10)]"><BookOpen class="text-verde-700 transition duration-200 group-hover:scale-110" size={23} /><h3 class="mt-4 font-display text-lg font-extrabold">Diploma técnico</h3><p class="mt-1 text-sm text-neutro">Formação profissional ao concluir o percurso.</p></article>
@@ -49,11 +49,11 @@ const cursos = [
     </div>
 
     <div class="mt-12">
-      <h3 class="font-display text-2xl font-extrabold">Nossa estrutura</h3>
-      <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <h3 data-reveal class="font-display text-2xl font-extrabold">Nossa estrutura</h3>
+      <div data-reveal-group class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {estrutura.map(({ titulo, descricao, Icone }) => <article class="group flex gap-3 rounded-2xl border border-transparent bg-papel p-4 transition duration-200 hover:-translate-y-1 hover:border-verde-700/35 hover:bg-verde-100 hover:shadow-[0_12px_26px_rgba(7,59,49,.10)]"><span class="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-verde-700 transition duration-200 group-hover:scale-110"><Icone size={19} /></span><div><h4 class="font-display text-base font-extrabold">{titulo}</h4><p class="mt-1 text-sm leading-snug text-neutro">{descricao}</p></div></article>)}
       </div>
-      <div class="mt-4 flex flex-col gap-4 rounded-2xl border border-verde-700/15 bg-verde-100 p-5 sm:flex-row sm:items-center">
+      <div data-reveal class="mt-4 flex flex-col gap-4 rounded-2xl border border-verde-700/15 bg-verde-100 p-5 sm:flex-row sm:items-center">
         <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-white text-verde-700"><Accessibility size={23} /></span>
         <div><h4 class="font-display text-lg font-extrabold">Acessibilidade e inclusão</h4><p class="mt-1 text-sm text-neutro">Um ambiente comprometido com inclusão e participação de toda a comunidade escolar.</p></div>
       </div>
@@ -61,17 +61,17 @@ const cursos = [
   </div>
 </section>
 
-<section id="cursos" data-reveal class="scroll-mt-8 bg-verde-950 px-5 py-16 text-white sm:py-[4.5rem]">
+<section id="cursos" class="scroll-mt-8 bg-verde-950 px-5 py-16 text-white sm:py-[4.5rem]">
   <div class="limite-pagina">
-    <p class="text-xs font-extrabold uppercase tracking-[.15em] text-amarelo">Formação profissional</p>
-    <h2 class="mt-4 font-display text-4xl font-extrabold leading-[1.04] sm:text-5xl">Ensino médio e formação técnica.</h2>
-    <p class="mt-4 max-w-2xl text-base leading-relaxed text-white/75">Conheça nossos quatro cursos técnicos integrados ao ensino médio.</p>
+    <p data-reveal class="text-xs font-extrabold uppercase tracking-[.15em] text-amarelo">Formação profissional</p>
+    <h2 data-reveal class="mt-4 font-display text-4xl font-extrabold leading-[1.04] sm:text-5xl" style="--reveal-delay:90ms">Ensino médio e formação técnica.</h2>
+    <p data-reveal class="mt-4 max-w-2xl text-base leading-relaxed text-white/75" style="--reveal-delay:180ms">Conheça nossos quatro cursos técnicos integrados ao ensino médio.</p>
 
-    <div data-course-gallery class="mt-9 grid gap-3 lg:flex lg:h-[31rem]">
+    <div data-course-gallery data-reveal-group class="mt-9 grid gap-3 lg:flex lg:h-[31rem]">
       {cursos.map(({ titulo, descricao, aprende, atua, imagem, Icone, cor, fundoIcone }) => (
         <article data-course-card class="group relative overflow-hidden rounded-2xl border border-white/30 bg-verde-900 lg:min-w-0 lg:flex-1 lg:transition-[flex] lg:duration-500">
           <div class="relative h-72 overflow-hidden lg:absolute lg:inset-0 lg:h-auto">
-            <img src={imagem} alt={`Estudantes do curso técnico em ${titulo}`} class="size-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" />
+            <img src={imagem} alt={`Estudantes do curso técnico em ${titulo}`} width="900" height="1200" class="size-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" decoding="async" />
             <div class="absolute inset-0 bg-tinta/35"></div>
             <div class="absolute inset-x-0 bottom-0 z-10 p-5 text-white lg:p-6">
               <span class:list={["grid size-10 place-items-center rounded-xl bg-white/90", cor]}><Icone size={20} strokeWidth={1.8} /></span>

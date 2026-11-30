@@ -71,21 +71,69 @@ html[data-reduce-motion="true"] *,
 html[data-reduce-motion="true"] *::before,
 html[data-reduce-motion="true"] *::after {
   animation-duration: 0.01ms !important;
+  animation-delay: 0s !important;
   animation-iteration-count: 1 !important;
   scroll-behavior: auto !important;
   transition-duration: 0.01ms !important;
 }
 
+/*
+  Animações de entrada.
+  - Só existem quando <html data-motion-ready> está ativo (definido no <head> do layout).
+    Ele NÃO é ativado para quem prefere menos movimento, usa economia de dados,
+    tem conexão 2G ou ativou "Reduzir movimentos" — nesses casos tudo aparece direto.
+  - Usam `animation ... backwards` (e não transition): depois de terminar, o elemento volta
+    ao estilo normal e os efeitos de hover (translate/scale) continuam funcionando.
+*/
+@keyframes revelar {
+  from { opacity: 0; transform: translateY(1.5rem); }
+}
+
+@keyframes revelar-suave {
+  from { opacity: 0; }
+}
+
+@keyframes revelar-esquerda {
+  from { opacity: 0; transform: translateX(-2rem); }
+}
+
+@keyframes revelar-escala {
+  from { opacity: 0; transform: scale(.94); }
+}
+
+@keyframes cabecalho-entra {
+  from { opacity: 0; transform: translateY(-1.5rem); }
+}
+
 @layer utilities {
-  html[data-motion-ready] [data-reveal] {
+  /* Estado inicial (escondido) até o elemento aparecer na tela. */
+  html[data-motion-ready] :is([data-reveal], [data-reveal-group] > *):not(.is-visible) {
     opacity: 0;
-    transform: translateY(1.25rem);
-    transition: opacity 650ms cubic-bezier(.22, 1, .36, 1), transform 650ms cubic-bezier(.22, 1, .36, 1);
   }
 
-  html[data-motion-ready] [data-reveal].is-visible {
-    opacity: 1;
-    transform: translateY(0);
+  html[data-motion-ready] :is([data-reveal], [data-reveal-group] > *).is-visible {
+    animation: revelar 700ms cubic-bezier(.22, 1, .36, 1) backwards;
+    animation-delay: var(--reveal-delay, 0ms);
+  }
+
+  html[data-motion-ready] [data-reveal="suave"].is-visible { animation-name: revelar-suave; }
+  html[data-motion-ready] [data-reveal="esquerda"].is-visible { animation-name: revelar-esquerda; }
+  html[data-motion-ready] [data-reveal="escala"].is-visible { animation-name: revelar-escala; }
+
+  /* Entrada da primeira dobra (não depende de rolagem). */
+  html[data-motion-ready] .hero-item {
+    animation: revelar 800ms cubic-bezier(.22, 1, .36, 1) backwards;
+    animation-delay: var(--hero-delay, 0ms);
+  }
+
+  html[data-motion-ready] #cabecalho-institucional {
+    animation: cabecalho-entra 700ms cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+
+  /* Cards do Instagram (criados via JavaScript), um após o outro. */
+  html[data-motion-ready] .card-entrada {
+    animation: revelar 600ms cubic-bezier(.22, 1, .36, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 70ms);
   }
 }
 
@@ -103,5 +151,5 @@ html[data-reduce-motion="true"] *::after {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
 }

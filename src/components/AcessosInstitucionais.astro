@@ -9,7 +9,7 @@ const acessos = [
 ---
 
 <div class="px-5 pt-7 pb-20">
-  <div class="mx-auto grid w-full max-w-[900px] gap-3 sm:grid-cols-2 lg:grid-cols-3">
+  <div data-reveal-group class="mx-auto grid w-full max-w-[900px] gap-3 sm:grid-cols-2 lg:grid-cols-3">
     {acessos.map(({ titulo, descricao, endereco, Icone, classe, detalhe }) => (
       <a class:list={["group flex min-h-24 items-center gap-4 rounded-2xl p-5 transition duration-300 ease-out hover:-translate-y-1", classe]} href={endereco} target={endereco.startsWith('http') ? '_blank' : undefined} rel={endereco.startsWith('http') ? 'noopener noreferrer' : undefined}>
         <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-white/15"><Icone size={24} /></span>
