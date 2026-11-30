@@ -142,6 +142,23 @@ html[data-reduce-motion="true"] *::after {
   .limite-pagina { @apply mx-auto w-full max-w-[1180px]; }
   .rotulo-secao { @apply mb-5 text-xs font-extrabold uppercase tracking-[0.15em] text-verde-700; }
   .botao-principal { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-verde-900 px-5 py-2.5 text-sm font-bold text-white transition duration-300 ease-out hover:-translate-y-0.5 hover:bg-verde-950; }
+
+  /* Efeito Liquid Glass (Vidro Líquido Real) */
+  .vidro-liquido {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.75) 0%,
+      rgba(255, 255, 255, 0.45) 100%
+    );
+    backdrop-filter: blur(24px) saturate(190%);
+    -webkit-backdrop-filter: blur(24px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 
+      0 20px 50px rgba(7, 59, 49, 0.12),
+      0 1px 3px rgba(0, 0, 0, 0.04),
+      inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.95),
+      inset 0 -1px 2px 0 rgba(255, 255, 255, 0.35);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
