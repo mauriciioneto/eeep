@@ -20,6 +20,27 @@ npm run build
 
 Os componentes e identificadores criados no projeto usam nomes em português. As classes utilitárias do Tailwind mantêm a sintaxe oficial da biblioteca.
 
+## Padrão de commits (Git)
+
+Mensagens sempre em português, no presente, começando com um verbo que diz o que foi feito:
+
+- `Adiciona ...`: algo novo (seção, componente, recurso)
+- `Ajusta ...`: mudança de visual, texto ou comportamento existente
+- `Corrige ...`: conserto de erro
+- `Otimiza ...`: desempenho, peso de imagens, carregamento
+- `Remove ...`: exclusão de algo que não é mais usado
+- `Documenta ...`: mudanças em textos de apoio como este README
+
+Um assunto por commit, para facilitar encontrar e desfazer alterações no futuro. Exemplo: `Ajusta telefone e horário de atendimento no rodapé`.
+
+Para salvar uma alteração:
+
+```bash
+git add -A
+git commit -m "Ajusta texto da seção Vida na escola"
+git push
+```
+
 ## Informações ainda necessárias
 
 - Cursos técnicos oferecidos pela escola
