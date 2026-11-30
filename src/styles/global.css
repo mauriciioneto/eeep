@@ -140,13 +140,8 @@ html[data-reduce-motion="true"] *::after {
 @layer components {
   .cabecalho-oculto { transform: translateY(calc(-100% - 1.5rem)); }
   .limite-pagina { @apply mx-auto w-full max-w-[1180px]; }
-  .secao { @apply px-5 py-24 lg:py-30; }
   .rotulo-secao { @apply mb-5 text-xs font-extrabold uppercase tracking-[0.15em] text-verde-700; }
-  .titulo-secao { @apply font-display text-4xl leading-[1.04] font-extrabold sm:text-5xl lg:text-6xl; }
-  .botao-base { @apply inline-flex min-h-13 items-center justify-center gap-2 rounded-full px-6 py-3 font-bold transition duration-200 hover:-translate-y-0.5; }
-  .botao-primario { @apply inline-flex min-h-13 items-center justify-center gap-2 rounded-full bg-verde-900 px-6 py-3 font-bold text-white shadow-[0_12px_30px_rgba(7,92,70,.2)] transition duration-200 hover:-translate-y-0.5 hover:bg-verde-950; }
-  .botao-secundario { @apply inline-flex min-h-13 items-center justify-center gap-2 rounded-full border border-tinta/15 bg-white/60 px-6 py-3 font-bold text-tinta transition duration-200 hover:-translate-y-0.5 hover:bg-white; }
-  .cartao-sombra { box-shadow: 0 24px 70px rgba(7, 59, 49, 0.14); }
+  .botao-principal { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-verde-900 px-5 py-2.5 text-sm font-bold text-white transition duration-300 ease-out hover:-translate-y-0.5 hover:bg-verde-950; }
 }
 
 @media (prefers-reduced-motion: reduce) {
