@@ -1,0 +1,148 @@
+---
+import { Accessibility, BookOpen, BriefcaseBusiness, Calculator, CalendarDays, Clock3, Compass, FlaskConical, GraduationCap, Grid2X2, HardHat, Languages, Library, Mic, Monitor, ShieldCheck, Utensils } from '@lucide/astro';
+
+const estrutura = [
+  { titulo: 'Laboratório de informática', descricao: 'Computadores para aulas práticas de tecnologia.', Icone: Monitor },
+  { titulo: 'Laboratório de física', descricao: 'Experimentos de mecânica, eletricidade e óptica.', Icone: FlaskConical },
+  { titulo: 'Laboratório de química', descricao: 'Práticas com reagentes, vidrarias e segurança.', Icone: FlaskConical },
+  { titulo: 'Laboratório de biologia', descricao: 'Microscópios e estudo dos seres vivos.', Icone: BookOpen },
+  { titulo: 'Laboratório de matemática', descricao: 'Materiais concretos e atividades de aprendizagem.', Icone: Calculator },
+  { titulo: 'Laboratório de línguas', descricao: 'Inglês e espanhol com áudio e conversação.', Icone: Languages },
+  { titulo: 'Biblioteca', descricao: 'Espaço para pesquisa, leitura e estudo em grupo.', Icone: Library },
+  { titulo: 'Auditório', descricao: 'Palestras, reuniões e apresentações.', Icone: Mic },
+  { titulo: 'Anfiteatro', descricao: 'Espaço aberto para eventos e atividades culturais.', Icone: Grid2X2 },
+  { titulo: 'Quadra poliesportiva', descricao: 'Educação física, jogos escolares e eventos.', Icone: CalendarDays },
+  { titulo: 'Refeitório', descricao: 'Apoio à rotina do ensino em tempo integral.', Icone: Utensils },
+];
+
+const cursos = [
+  { titulo: 'Administração', descricao: 'Formação em gestão, negócios, organização de processos e empreendedorismo.', aprende: 'Gestão financeira, marketing, pessoas e processos organizacionais.', atua: 'Empresas, comércio, serviços e iniciativas empreendedoras.', imagem: '/assets/cursos/administracao.webp', Icone: BriefcaseBusiness, cor: 'text-azul', fundoIcone: 'bg-azul-claro' },
+  { titulo: 'Guia de Turismo', descricao: 'Formação em cultura, hospitalidade, orientação de visitantes e experiências turísticas.', aprende: 'Roteiros, patrimônio cultural, atendimento e hospitalidade.', atua: 'Agências, meios de hospedagem, eventos e atrativos turísticos.', imagem: '/assets/cursos/guia-turismo.webp', Icone: Compass, cor: 'text-verde-700', fundoIcone: 'bg-verde-100' },
+  { titulo: 'Segurança Cibernética', descricao: 'Formação em tecnologia, proteção de sistemas, redes e segurança da informação.', aprende: 'Redes, proteção de dados, sistemas e práticas de segurança digital.', atua: 'Suporte de TI, redes, proteção de dados e segurança da informação.', imagem: '/assets/cursos/seguranca-cibernetica.webp', Icone: ShieldCheck, cor: 'text-[#a56b00]', fundoIcone: 'bg-[#fff3bd]' },
+  { titulo: 'Segurança do Trabalho', descricao: 'Formação em prevenção de riscos, saúde ocupacional e segurança nos ambientes de trabalho.', aprende: 'Prevenção de riscos, normas, saúde ocupacional e primeiros cuidados.', atua: 'Indústrias, empresas, obras, serviços e setores de prevenção.', imagem: '/assets/cursos/seguranca-trabalho.webp', Icone: HardHat, cor: 'text-[#c63226]', fundoIcone: 'bg-[#ffe5e1]' },
+];
+---
+
+<section id="informacoes" data-reveal class="scroll-mt-8 bg-white px-5 py-20">
+  <div class="limite-pagina">
+    <div class="grid gap-10 lg:grid-cols-[1.1fr_.9fr] lg:items-end">
+      <div>
+        <p class="rotulo-secao">A escola</p>
+        <h2 class="max-w-3xl font-display text-4xl font-extrabold leading-[1.04] sm:text-5xl">Educação profissional que conecta a serra.</h2>
+        <p class="mt-5 max-w-2xl text-neutro">Inaugurada em 2017 em Palmácia, a EEEP Maria Giselda Coelho Teixeira atende estudantes de Palmácia, Pacoti e Guaramiranga, além de acolher jovens de áreas próximas de Redenção e Maranguape.</p>
+        <p class="mt-3 max-w-2xl text-neutro">O nome homenageia a professora Maria Giselda Coelho Teixeira, pioneira da educação em Palmácia e referência por sua dedicação ao magistério.</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div class="min-h-32 rounded-2xl bg-verde-950 p-5 text-white"><p class="text-sm font-bold text-white/75">Mais de</p><strong class="mt-1 block font-display text-4xl leading-none font-extrabold">500</strong><span class="mt-2 block text-sm text-white/70">estudantes todos os dias</span></div>
+        <div class="min-h-32 rounded-2xl bg-verde-100 p-5 text-verde-950"><p class="text-sm font-bold text-verde-950/70">Desde</p><strong class="mt-1 block font-display text-4xl leading-none font-extrabold">2017</strong><span class="mt-2 block text-sm text-verde-950/70">de educação profissional</span></div>
+        <div class="min-h-32 rounded-2xl bg-azul-claro p-5 text-tinta"><p class="text-sm font-bold text-tinta/65">Dispõe de</p><strong class="mt-1 block font-display text-4xl leading-none font-extrabold">4</strong><span class="mt-2 block text-sm text-tinta/65">cursos técnicos</span></div>
+        <div id="agenda" class="scroll-mt-8 min-h-32 rounded-2xl bg-amarelo p-5 text-tinta"><p class="text-sm font-bold text-tinta/65">Com</p><strong class="mt-1 block font-display text-4xl leading-none font-extrabold">12</strong><span class="mt-2 block text-sm leading-snug text-tinta/70">turmas da 1ª à 3ª série do ensino médio</span></div>
+      </div>
+    </div>
+
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <article class="group rounded-2xl border border-tinta/10 p-5 transition duration-200 hover:-translate-y-1 hover:border-verde-700/35 hover:shadow-[0_14px_30px_rgba(7,59,49,.10)]"><Clock3 class="text-verde-700 transition duration-200 group-hover:scale-110" size={23} /><h3 class="mt-4 font-display text-lg font-extrabold">Tempo integral</h3><p class="mt-1 text-sm text-neutro">Uma rotina voltada à formação completa.</p></article>
+      <article class="group rounded-2xl border border-tinta/10 p-5 transition duration-200 hover:-translate-y-1 hover:border-verde-700/35 hover:shadow-[0_14px_30px_rgba(7,59,49,.10)]"><GraduationCap class="text-verde-700 transition duration-200 group-hover:scale-110" size={23} /><h3 class="mt-4 font-display text-lg font-extrabold">Ensino médio</h3><p class="mt-1 text-sm text-neutro">Base comum integrada à formação técnica.</p></article>
+      <article class="group rounded-2xl border border-tinta/10 p-5 transition duration-200 hover:-translate-y-1 hover:border-verde-700/35 hover:shadow-[0_14px_30px_rgba(7,59,49,.10)]"><BookOpen class="text-verde-700 transition duration-200 group-hover:scale-110" size={23} /><h3 class="mt-4 font-display text-lg font-extrabold">Diploma técnico</h3><p class="mt-1 text-sm text-neutro">Formação profissional ao concluir o percurso.</p></article>
+      <article class="group rounded-2xl border border-tinta/10 p-5 transition duration-200 hover:-translate-y-1 hover:border-verde-700/35 hover:shadow-[0_14px_30px_rgba(7,59,49,.10)]"><BriefcaseBusiness class="text-verde-700 transition duration-200 group-hover:scale-110" size={23} /><h3 class="mt-4 font-display text-lg font-extrabold">Estágio</h3><p class="mt-1 text-sm text-neutro">Experiências que aproximam escola e mundo do trabalho.</p></article>
+    </div>
+
+    <div class="mt-12">
+      <h3 class="font-display text-2xl font-extrabold">Nossa estrutura</h3>
+      <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {estrutura.map(({ titulo, descricao, Icone }) => <article class="group flex gap-3 rounded-2xl border border-transparent bg-papel p-4 transition duration-200 hover:-translate-y-1 hover:border-verde-700/35 hover:bg-verde-100 hover:shadow-[0_12px_26px_rgba(7,59,49,.10)]"><span class="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-verde-700 transition duration-200 group-hover:scale-110"><Icone size={19} /></span><div><h4 class="font-display text-base font-extrabold">{titulo}</h4><p class="mt-1 text-sm leading-snug text-neutro">{descricao}</p></div></article>)}
+      </div>
+      <div class="mt-4 flex flex-col gap-4 rounded-2xl border border-verde-700/15 bg-verde-100 p-5 sm:flex-row sm:items-center">
+        <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-white text-verde-700"><Accessibility size={23} /></span>
+        <div><h4 class="font-display text-lg font-extrabold">Acessibilidade e inclusão</h4><p class="mt-1 text-sm text-neutro">Um ambiente comprometido com inclusão e participação de toda a comunidade escolar.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cursos" data-reveal class="scroll-mt-8 bg-verde-950 px-5 py-16 text-white sm:py-[4.5rem]">
+  <div class="limite-pagina">
+    <p class="text-xs font-extrabold uppercase tracking-[.15em] text-amarelo">Formação profissional</p>
+    <h2 class="mt-4 font-display text-4xl font-extrabold leading-[1.04] sm:text-5xl">Ensino médio e formação técnica.</h2>
+    <p class="mt-4 max-w-2xl text-base leading-relaxed text-white/75">Conheça nossos quatro cursos técnicos integrados ao ensino médio.</p>
+
+    <div data-course-gallery class="mt-9 grid gap-3 lg:flex lg:h-[31rem]">
+      {cursos.map(({ titulo, descricao, aprende, atua, imagem, Icone, cor, fundoIcone }) => (
+        <article data-course-card class="group relative overflow-hidden rounded-2xl border border-white/30 bg-verde-900 lg:min-w-0 lg:flex-1 lg:transition-[flex] lg:duration-500">
+          <div class="relative h-72 overflow-hidden lg:absolute lg:inset-0 lg:h-auto">
+            <img src={imagem} alt={`Estudantes do curso técnico em ${titulo}`} class="size-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" />
+            <div class="absolute inset-0 bg-tinta/35"></div>
+            <div class="absolute inset-x-0 bottom-0 z-10 p-5 text-white lg:p-6">
+              <span class:list={["grid size-10 place-items-center rounded-xl bg-white/90", cor]}><Icone size={20} strokeWidth={1.8} /></span>
+              <p class="mt-5 text-xs font-extrabold uppercase tracking-[.13em] text-white/75">Técnico em</p>
+              <h3 class="mt-2 font-display text-xl font-extrabold leading-tight sm:text-2xl">{titulo}</h3>
+              <p class="mt-3 text-sm font-medium text-white/80 lg:hidden">Toque para conhecer o curso</p>
+            </div>
+            <button type="button" data-course-toggle aria-expanded="false" class="absolute inset-0 z-20 cursor-pointer focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-[-4px] focus-visible:outline-amarelo"><span class="sr-only">Ver detalhes do curso técnico em {titulo}</span></button>
+          </div>
+
+          <div data-course-details aria-hidden="true" class="relative z-10 max-h-0 overflow-hidden bg-white text-tinta opacity-0 transition-[max-height,opacity] duration-500 ease-out lg:absolute lg:inset-x-0 lg:bottom-0 lg:bg-white">
+            <div class="p-5 lg:p-6">
+              <p class="font-display text-2xl font-extrabold leading-tight">{titulo}</p>
+              <p class="mt-3 text-sm leading-relaxed text-neutro">{descricao}</p>
+              <dl class="mt-5 grid gap-4 border-t border-tinta/10 pt-4 text-sm sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                <div><dt class="text-xs font-extrabold uppercase tracking-[.11em] text-verde-700">Você aprende</dt><dd class="mt-1 leading-relaxed text-neutro">{aprende}</dd></div>
+                <div><dt class="text-xs font-extrabold uppercase tracking-[.11em] text-verde-700">Possibilidades</dt><dd class="mt-1 leading-relaxed text-neutro">{atua}</dd></div>
+              </dl>
+              <p class="mt-5 border-t border-tinta/10 pt-3 text-xs font-bold text-tinta/70">3 anos · Integrado ao ensino médio</p>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const courseCards = [...document.querySelectorAll('[data-course-card]')];
+  const desktopQuery = window.matchMedia('(min-width: 1024px)');
+
+  const setCourseState = (card, expanded) => {
+    const button = card.querySelector('[data-course-toggle]');
+    const details = card.querySelector('[data-course-details]');
+
+    if (!button || !details) return;
+
+    details.setAttribute('aria-hidden', String(!expanded));
+    details.classList.toggle('max-h-[34rem]', expanded);
+    details.classList.toggle('opacity-100', expanded);
+    details.classList.toggle('max-h-0', !expanded);
+    details.classList.toggle('opacity-0', !expanded);
+    button.setAttribute('aria-expanded', String(expanded));
+    card.dataset.active = String(expanded);
+    card.classList.toggle('lg:flex-[2]', expanded);
+  };
+
+  document.querySelectorAll('[data-course-toggle]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const card = button.closest('[data-course-card]');
+      const expanded = button.getAttribute('aria-expanded') === 'true';
+
+      if (!card) return;
+
+      courseCards.forEach((courseCard) => {
+        if (courseCard !== card) setCourseState(courseCard, false);
+      });
+      const nextState = desktopQuery.matches ? true : !expanded;
+      setCourseState(card, nextState);
+    });
+  });
+
+  courseCards.forEach((card) => {
+    card.addEventListener('mouseenter', () => {
+      if (!desktopQuery.matches) return;
+      courseCards.forEach((courseCard) => setCourseState(courseCard, courseCard === card));
+    });
+  });
+
+  document.querySelector('[data-course-gallery]')?.addEventListener('mouseleave', () => {
+    if (!desktopQuery.matches) return;
+    courseCards.forEach((card) => setCourseState(card, false));
+  });
+</script>

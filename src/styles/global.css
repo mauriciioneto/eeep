@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --color-verde-950: #073b31;
+  --color-verde-900: #075c46;
+  --color-verde-700: #0b7a5b;
+  --color-verde-100: #d9f2e7;
+  --color-lima: #a8d64f;
+  --color-amarelo: #ffd84d;
+  --color-azul: #2468d8;
+  --color-azul-claro: #dce9ff;
+  --color-tinta: #10211d;
+  --color-neutro: #586963;
+  --color-papel: #f7f8f3;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  .marca-escola-branca { display: none; }
+  html[data-high-contrast="true"] {
+    filter: none;
+    color-scheme: dark;
+  }
+  html[data-high-contrast="true"] body {
+    background: #000 !important;
+    color: #fff !important;
+  }
+  html[data-high-contrast="true"] :where([class*="bg-"]) {
+    background-color: #000 !important;
+    background-image: none !important;
+  }
+  /* Não cobrir fotos com os véus e degradês decorativos do layout. */
+  html[data-high-contrast="true"] :where(.pointer-events-none, img + div.absolute) {
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+  html[data-high-contrast="true"] [data-course-card] img + div.absolute {
+    background-color: rgb(0 0 0 / 0.58) !important;
+  }
+  html[data-high-contrast="true"] :where([class*="text-"]) { color: #fff !important; }
+  html[data-high-contrast="true"] :where([class*="border-"]) { border-color: #fff !important; }
+  html[data-high-contrast="true"] a:not([href^="#"]):not([class*="bg-amarelo"]),
+  html[data-high-contrast="true"] a[href^="#"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+  html[data-high-contrast="true"] :where(.bg-amarelo, #abrir-acessibilidade, #voltar-ao-topo) {
+    background-color: #ffd84d !important;
+    border-color: #ffd84d !important;
+    color: #000 !important;
+  }
+  html[data-high-contrast="true"] :where(.bg-amarelo *) { color: #000 !important; }
+  html[data-high-contrast="true"] .bg-amarelo > span[class*="bg-"] {
+    background-color: transparent !important;
+    border-color: #000 !important;
+  }
+  html[data-high-contrast="true"] .marca-escola-colorida { display: none; }
+  html[data-high-contrast="true"] .marca-escola-branca { display: block; }
+  html[data-high-contrast="true"] :focus-visible {
+    outline-color: #ffd84d !important;
+    box-shadow: 0 0 0 4px #000, 0 0 0 7px #ffd84d;
+  }
+  body {
+    @apply m-0 bg-papel font-sans text-base leading-relaxed text-tinta antialiased;
+  }
+  h1, h2, h3 { @apply font-display tracking-[-0.045em]; }
+  a, button { -webkit-tap-highlight-color: transparent; }
+  :focus-visible { @apply outline-3 outline-offset-3 outline-amarelo; }
+}
+
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+  transition-duration: 0.01ms !important;
+}
+
+@layer utilities {
+  html[data-motion-ready] [data-reveal] {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition: opacity 650ms cubic-bezier(.22, 1, .36, 1), transform 650ms cubic-bezier(.22, 1, .36, 1);
+  }
+
+  html[data-motion-ready] [data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer components {
+  .cabecalho-oculto { transform: translateY(calc(-100% - 1.5rem)); }
+  .limite-pagina { @apply mx-auto w-full max-w-[1180px]; }
+  .secao { @apply px-5 py-24 lg:py-30; }
+  .rotulo-secao { @apply mb-5 text-xs font-extrabold uppercase tracking-[0.15em] text-verde-700; }
+  .titulo-secao { @apply font-display text-4xl leading-[1.04] font-extrabold sm:text-5xl lg:text-6xl; }
+  .botao-base { @apply inline-flex min-h-13 items-center justify-center gap-2 rounded-full px-6 py-3 font-bold transition duration-200 hover:-translate-y-0.5; }
+  .botao-primario { @apply inline-flex min-h-13 items-center justify-center gap-2 rounded-full bg-verde-900 px-6 py-3 font-bold text-white shadow-[0_12px_30px_rgba(7,92,70,.2)] transition duration-200 hover:-translate-y-0.5 hover:bg-verde-950; }
+  .botao-secundario { @apply inline-flex min-h-13 items-center justify-center gap-2 rounded-full border border-tinta/15 bg-white/60 px-6 py-3 font-bold text-tinta transition duration-200 hover:-translate-y-0.5 hover:bg-white; }
+  .cartao-sombra { box-shadow: 0 24px 70px rgba(7, 59, 49, 0.14); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

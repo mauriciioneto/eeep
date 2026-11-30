@@ -1,0 +1,21 @@
+---
+import { BookOpen, ExternalLink, GraduationCap, Presentation } from '@lucide/astro';
+
+const acessos = [
+  { titulo: 'Aluno Online', descricao: 'Notas e frequência', endereco: 'https://aluno.seduc.ce.gov.br/', Icone: GraduationCap, classe: 'bg-verde-950 text-white', detalhe: 'text-white/65' },
+  { titulo: 'Professor Online', descricao: 'Diário online, frequência e outras funcionalidades', endereco: 'https://professor.seduc.ce.gov.br/', Icone: Presentation, classe: 'bg-verde-100 text-verde-950', detalhe: 'text-verde-950/70' },
+  { titulo: 'Cursos técnicos', descricao: 'Conheça nossas formações', endereco: '#cursos', Icone: BookOpen, classe: 'bg-amarelo text-tinta', detalhe: 'text-tinta/65' },
+];
+---
+
+<div class="px-5 pt-7 pb-20">
+  <div class="mx-auto grid w-full max-w-[900px] gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    {acessos.map(({ titulo, descricao, endereco, Icone, classe, detalhe }) => (
+      <a class:list={["group flex min-h-24 items-center gap-4 rounded-2xl p-5 transition duration-300 ease-out hover:-translate-y-1", classe]} href={endereco} target={endereco.startsWith('http') ? '_blank' : undefined} rel={endereco.startsWith('http') ? 'noopener noreferrer' : undefined}>
+        <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-white/15"><Icone size={24} /></span>
+        <span class="min-w-0"><strong class="block font-display text-base">{titulo}</strong><small class:list={["mt-1 block text-sm font-normal", detalhe]}>{descricao}</small></span>
+        <ExternalLink class="ml-auto shrink-0 opacity-40 transition duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" size={17} />
+      </a>
+    ))}
+  </div>
+</div>

@@ -1,0 +1,29 @@
+---
+import { ExternalLink } from '@lucide/astro';
+
+const acessos = [
+  { numero: '01', titulo: 'Aluno Online', descricao: 'Notas, frequência e vida escolar', endereco: 'https://aluno.seduc.ce.gov.br/' },
+  { numero: '02', titulo: 'Professor Online', descricao: 'Ambiente de serviços docentes', endereco: 'https://professor.seduc.ce.gov.br/' },
+  { numero: '03', titulo: 'Portal SEDUC', descricao: 'Notícias e serviços da educação', endereco: 'https://www.seduc.ce.gov.br/' },
+];
+---
+
+<section id="acessos" class="secao scroll-mt-20 bg-verde-950 text-white">
+  <div class="limite-pagina grid gap-14 lg:grid-cols-[.8fr_1.2fr] lg:gap-28">
+    <div class="lg:sticky lg:top-32 lg:self-start">
+      <p class="rotulo-secao !text-lima">Tudo ao seu alcance</p>
+      <h2 class="titulo-secao">Encontre o que precisa, sem perder tempo.</h2>
+      <p class="mt-6 max-w-md text-white/65">Os principais serviços da comunidade escolar reunidos em um único espaço.</p>
+    </div>
+
+    <div class="border-t border-white/20">
+      {acessos.map((acesso) => (
+        <a href={acesso.endereco} target="_blank" rel="noopener noreferrer" class="group grid grid-cols-[2.5rem_1fr_auto] items-center gap-3 border-b border-white/20 py-8 transition hover:pl-3 hover:text-amarelo sm:grid-cols-[3rem_1fr_auto]">
+          <span class="text-xs text-white/45">{acesso.numero}</span>
+          <span><strong class="block font-display text-xl">{acesso.titulo}</strong><small class="mt-1 block text-sm text-white/55">{acesso.descricao}</small></span>
+          <span class="grid size-11 place-items-center rounded-full border border-white/35"><ExternalLink size={19} /></span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

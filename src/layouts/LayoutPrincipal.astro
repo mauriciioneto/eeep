@@ -1,0 +1,62 @@
+---
+import '@estilos/global.css';
+import RecursosAcessibilidade from '@componentes/RecursosAcessibilidade.astro';
+
+interface Props {
+  titulo: string;
+  descricao: string;
+}
+
+const { titulo, descricao } = Astro.props;
+const imagemCompartilhamento = Astro.site
+  ? new URL('/assets/fotos/foto-escola.webp', Astro.site).toString()
+  : '/assets/fotos/foto-escola.webp';
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={descricao} />
+    <meta name="theme-color" content="#075c46" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="EEEP Maria Giselda Coelho Teixeira" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:image" content={imagemCompartilhamento} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titulo} />
+    <meta name="twitter:description" content={descricao} />
+    <meta name="twitter:image" content={imagemCompartilhamento} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="/favicon_Site.svg" />
+    <title>{titulo}</title>
+  </head>
+  <body>
+    <a href="#conteudo" class="fixed -top-20 left-4 z-[200] rounded-lg bg-amarelo px-4 py-3 font-bold focus:top-4">Pular para o conteúdo</a>
+    <slot />
+    <RecursosAcessibilidade />
+    <script is:inline src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const sections = document.querySelectorAll<HTMLElement>('[data-reveal]');
+
+      if (!reducedMotion && sections.length) {
+        document.documentElement.dataset.motionReady = 'true';
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          });
+        }, { rootMargin: '0px 0px -10%', threshold: 0.08 });
+
+        sections.forEach((section) => observer.observe(section));
+      }
+    </script>
+  </body>
+</html>

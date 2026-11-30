@@ -1,0 +1,35 @@
+---
+import LayoutPrincipal from '@layouts/LayoutPrincipal.astro';
+import CabecalhoInstitucional from '@componentes/CabecalhoInstitucional.astro';
+import DestaqueInstitucional from '@componentes/DestaqueInstitucional.astro';
+import AcessosInstitucionais from '@componentes/AcessosInstitucionais.astro';
+import ConteudoInstitucional from '@componentes/ConteudoInstitucional.astro';
+import ComunidadeInstitucional from '@componentes/ComunidadeInstitucional.astro';
+import Rodape from '@componentes/Rodape.astro';
+---
+
+<LayoutPrincipal titulo="EEEP Giselda Teixeira" descricao="Portal institucional da EEEP Giselda Teixeira: educação, oportunidades e acesso rápido à vida escolar.">
+  <CabecalhoInstitucional />
+  <main id="conteudo">
+    <section id="inicio" class="relative overflow-hidden bg-verde-950">
+      <img
+        src="/assets/fotos/foto-escola.webp"
+        alt="Fachada da Escola Estadual de Educação Profissional Maria Giselda Coelho Teixeira"
+        width="1800"
+        height="1274"
+        class="absolute inset-0 h-full w-full object-cover object-[center_68%]"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-verde-950/50 via-verde-950/10 to-transparent"></div>
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-56 bg-gradient-to-b from-transparent via-white/55 to-white"></div>
+      <div class="relative z-10">
+        <DestaqueInstitucional />
+        <AcessosInstitucionais />
+      </div>
+    </section>
+    <ConteudoInstitucional />
+    <ComunidadeInstitucional />
+  </main>
+  <Rodape />
+</LayoutPrincipal>
