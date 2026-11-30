@@ -21,6 +21,9 @@ import Rodape from '@componentes/Rodape.astro';
         loading="eager"
         fetchpriority="high"
       />
+      <!-- Efeito atmosférico suave de profundidade: suaviza as letras da parede física atrás do texto sem criar nenhum bloco visível -->
+      <div class="pointer-events-none absolute inset-0 z-[2] backdrop-blur-[3px] [mask-image:radial-gradient(ellipse_at_25%_45%,black_20%,transparent_65%)]"></div>
+      <div class="pointer-events-none absolute inset-0 z-[3] bg-[radial-gradient(ellipse_at_22%_45%,rgba(6,35,20,0.72)_0%,rgba(6,35,20,0.35)_45%,transparent_75%)]"></div>
       <div class="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-80 bg-gradient-to-b from-transparent via-white/25 to-white"></div>
       <div class="relative z-10">
         <DestaqueInstitucional />
