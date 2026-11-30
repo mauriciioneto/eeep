@@ -8,13 +8,12 @@ const URL_PERFIL_PADRAO = 'https://www.instagram.com/eeepgiseldateixeira/';
 
 <section
   id="comunidade"
-  data-reveal
   class="scroll-mt-8 bg-[#e9f0e9] px-5 py-20 lg:py-24"
   aria-labelledby="titulo-vida-na-escola"
   data-endpoint-instagram={ENDPOINT_INSTAGRAM}
 >
   <div class="limite-pagina">
-    <header class="flex flex-col justify-between gap-8 border-b border-tinta/10 pb-8 lg:flex-row lg:items-end">
+    <header data-reveal class="flex flex-col justify-between gap-8 border-b border-tinta/10 pb-8 lg:flex-row lg:items-end">
       <div class="max-w-2xl">
         <p class="rotulo-secao mb-3">VIDA NA ESCOLA</p>
         <h2 id="titulo-vida-na-escola" class="font-display text-4xl leading-[1.06] font-extrabold text-tinta sm:text-5xl">
@@ -97,7 +96,7 @@ const URL_PERFIL_PADRAO = 'https://www.instagram.com/eeepgiseldateixeira/';
         href={URL_PERFIL_PADRAO}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex min-h-11 shrink-0 items-center gap-2 self-start rounded-full border border-tinta/15 bg-white px-5 py-2.5 text-sm font-bold text-tinta transition duration-200 hover:border-verde-900/30 hover:bg-verde-100/60 sm:self-center"
+        class="inline-flex min-h-11 shrink-0 items-center gap-2 self-start rounded-full border border-tinta/15 bg-white px-5 py-2.5 text-sm font-bold text-tinta transition duration-300 ease-out hover:border-verde-900/30 hover:bg-verde-100/60 sm:self-center"
       >
         <span>Visitar {ARROBA_PADRAO}</span>
         <ArrowUpRight size={16} aria-hidden="true" />
@@ -114,8 +113,6 @@ const URL_PERFIL_PADRAO = 'https://www.instagram.com/eeepgiseldateixeira/';
     link: string;
     data?: string;
     tipo?: 'Image' | 'Video' | 'Sidecar' | string;
-    curtidas?: number | null;
-    likes?: number | null;
   }
 
   interface RespostaInstagram {
@@ -124,19 +121,22 @@ const URL_PERFIL_PADRAO = 'https://www.instagram.com/eeepgiseldateixeira/';
     posts?: PostInstagram[];
   }
 
+  interface CacheInstagram {
+    em: number;
+    dados: RespostaInstagram;
+  }
+
+  const CHAVE_CACHE = 'eeep-instagram-v1';
+  const VALIDADE_CACHE_MS = 10 * 60 * 1000;
+  const TEMPO_LIMITE_MS = 8000;
+  const MAXIMO_POSTS = 9;
+
   const secao = document.querySelector<HTMLElement>('#comunidade');
   const endpoint = secao?.dataset.endpointInstagram;
   const elCarregando = document.querySelector<HTMLElement>('#instagram-carregando');
   const elGrade = document.querySelector<HTMLElement>('#instagram-grade');
   const elFallback = document.querySelector<HTMLElement>('#instagram-fallback');
   const elArroba = document.querySelector<HTMLElement>('#instagram-arroba');
-
-  const formatadorData = new Intl.DateTimeFormat('pt-BR', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'America/Fortaleza',
-  });
 
   function urlSegura(url: unknown): string | null {
     if (typeof url !== 'string') return null;
@@ -148,11 +148,23 @@ const URL_PERFIL_PADRAO = 'https://www.instagram.com/eeepgiseldateixeira/';
     }
   }
 
-  function formatarData(dataIso?: string): string {
-    if (!dataIso) return '';
-    const data = new Date(dataIso);
-    if (Number.isNaN(data.getTime())) return '';
-    return formatadorData.format(data).replaceAll('.', '');
+  function lerCache(): CacheInstagram | null {
+    try {
+      const bruto = sessionStorage.getItem(CHAVE_CACHE);
+      if (!bruto) return null;
+      const cache = JSON.parse(bruto) as CacheInstagram;
+      return cache && typeof cache.em === 'number' && cache.dados ? cache : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function salvarCache(dados: RespostaInstagram) {
+    try {
+      sessionStorage.setItem(CHAVE_CACHE, JSON.stringify({ em: Date.now(), dados } satisfies CacheInstagram));
+    } catch {
+      /* armazenamento indisponível: segue sem cache */
+    }
   }
 
   function criarIconeVideo(): SVGSVGElement {
@@ -168,47 +180,7 @@ const URL_PERFIL_PADRAO = 'https://www.instagram.com/eeepgiseldateixeira/';
     return svg;
   }
 
-  function criarIconeCoracao(): SVGSVGElement {
-    const ns = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('viewBox', '0 0 24 24');
-    svg.setAttribute('fill', 'none');
-    svg.setAttribute('stroke', 'currentColor');
-    svg.setAttribute('stroke-width', '2');
-    svg.setAttribute('stroke-linecap', 'round');
-    svg.setAttribute('stroke-linejoin', 'round');
-    svg.setAttribute('class', 'size-3.5 shrink-0');
-    svg.setAttribute('aria-hidden', 'true');
-    const path = document.createElementNS(ns, 'path');
-    path.setAttribute(
-      'd',
-      'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z'
-    );
-    svg.appendChild(path);
-    return svg;
-  }
-
-  function criarIconeSeta(): SVGSVGElement {
-    const ns = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('viewBox', '0 0 24 24');
-    svg.setAttribute('fill', 'none');
-    svg.setAttribute('stroke', 'currentColor');
-    svg.setAttribute('stroke-width', '2');
-    svg.setAttribute('stroke-linecap', 'round');
-    svg.setAttribute('stroke-linejoin', 'round');
-    svg.setAttribute('class', 'size-4 shrink-0 text-verde-700 transition duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5');
-    svg.setAttribute('aria-hidden', 'true');
-
-    const p1 = document.createElementNS(ns, 'path');
-    p1.setAttribute('d', 'M7 7h10v10');
-    const p2 = document.createElementNS(ns, 'path');
-    p2.setAttribute('d', 'M7 17 17 7');
-    svg.append(p1, p2);
-    return svg;
-  }
-
-  function criarCardPost(post: PostInstagram): HTMLAnchorElement | null {
+  function criarCardPost(post: PostInstagram, indice: number): HTMLAnchorElement | null {
     const hrefSeguro = urlSegura(post.link);
     const srcSeguro = urlSegura(post.imagem);
     if (!hrefSeguro || !srcSeguro) return null;
@@ -217,8 +189,9 @@ const URL_PERFIL_PADRAO = 'https://www.instagram.com/eeepgiseldateixeira/';
     card.href = hrefSeguro;
     card.target = '_blank';
     card.rel = 'noopener noreferrer';
+    card.style.setProperty('--i', String(indice));
     card.className =
-      'group relative block overflow-hidden rounded-xl border border-tinta/10 bg-white transition duration-300 ease-out hover:-translate-y-0.5 hover:border-verde-700/35 sm:rounded-2xl';
+      'card-entrada group relative block overflow-hidden rounded-xl border border-tinta/10 bg-white transition duration-300 ease-out hover:-translate-y-0.5 hover:border-verde-700/35 sm:rounded-2xl';
 
     const legendaTexto = typeof post.legenda === 'string' ? post.legenda.trim() : '';
 
@@ -234,11 +207,23 @@ const URL_PERFIL_PADRAO = 'https://www.instagram.com/eeepgiseldateixeira/';
     midiaWrapper.className = 'relative aspect-[4/5] w-full overflow-hidden bg-verde-950/5';
 
     const img = document.createElement('img');
-    img.src = srcSeguro;
     img.alt = legendaTexto ? legendaTexto.slice(0, 120) : 'Publicação da EEEP Giselda Teixeira no Instagram';
     img.loading = 'lazy';
     img.decoding = 'async';
-    img.className = 'h-full w-full object-cover transition duration-500 ease-out group-hover:scale-[1.03]';
+    img.className =
+      'h-full w-full object-cover opacity-0 transition duration-500 ease-out group-hover:scale-[1.03]';
+
+    // A imagem surge suavemente quando termina de carregar (útil em internet lenta).
+    img.addEventListener('load', () => img.classList.replace('opacity-0', 'opacity-100'), { once: true });
+    img.addEventListener(
+      'error',
+      () => {
+        card.remove();
+        if (elGrade && elGrade.children.length === 0) mostrarFallback();
+      },
+      { once: true }
+    );
+    img.src = srcSeguro;
     midiaWrapper.appendChild(img);
 
     if (post.tipo === 'Video') {
@@ -264,9 +249,34 @@ const URL_PERFIL_PADRAO = 'https://www.instagram.com/eeepgiseldateixeira/';
 
   function mostrarFallback() {
     elCarregando?.classList.add('hidden');
+    elCarregando?.setAttribute('aria-busy', 'false');
     elGrade?.classList.add('hidden');
     elFallback?.classList.remove('hidden');
     elFallback?.classList.add('flex');
+  }
+
+  /** Desenha os posts na grade. Retorna false se não houver nada válido para mostrar. */
+  function mostrarPosts(dados: RespostaInstagram): boolean {
+    if (!elGrade) return false;
+
+    if (dados.usuario && elArroba) {
+      elArroba.textContent = dados.usuario.startsWith('@') ? dados.usuario : `@${dados.usuario}`;
+    }
+
+    const posts = Array.isArray(dados.posts) ? dados.posts.slice(0, MAXIMO_POSTS) : [];
+    const cards = posts
+      .map((post, indice) => criarCardPost(post, indice))
+      .filter((el): el is HTMLAnchorElement => el !== null);
+
+    if (cards.length === 0) return false;
+
+    elGrade.replaceChildren(...cards);
+    elCarregando?.classList.add('hidden');
+    elCarregando?.setAttribute('aria-busy', 'false');
+    elFallback?.classList.add('hidden');
+    elGrade.classList.remove('hidden');
+    elGrade.classList.add('grid');
+    return true;
   }
 
   async function carregarPublicacoes() {
@@ -275,50 +285,47 @@ const URL_PERFIL_PADRAO = 'https://www.instagram.com/eeepgiseldateixeira/';
       return;
     }
 
+    const cache = lerCache();
+
+    // Cache recente: mostra na hora, sem gastar internet do visitante.
+    if (cache && Date.now() - cache.em < VALIDADE_CACHE_MS && mostrarPosts(cache.dados)) return;
+
+    // Sem conexão: usa a última cópia disponível, se houver.
+    if (!navigator.onLine) {
+      if (!(cache && mostrarPosts(cache.dados))) mostrarFallback();
+      return;
+    }
+
+    const controle = new AbortController();
+    const cronometro = window.setTimeout(() => controle.abort(), TEMPO_LIMITE_MS);
+
     try {
-      const resposta = await fetch(endpoint, { headers: { Accept: 'application/json' } });
+      const resposta = await fetch(endpoint, { headers: { Accept: 'application/json' }, signal: controle.signal });
       if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
 
       const dados = (await resposta.json()) as RespostaInstagram;
-      if (dados.usuario && elArroba) {
-        const nome = dados.usuario.startsWith('@') ? dados.usuario : `@${dados.usuario}`;
-        elArroba.textContent = nome;
-      }
-
-      const posts = Array.isArray(dados.posts) ? dados.posts.slice(0, 9) : [];
-      const cards = posts.map(criarCardPost).filter((el): el is HTMLAnchorElement => el !== null);
-
-      if (cards.length === 0) {
-        mostrarFallback();
-        return;
-      }
-
-      elGrade.replaceChildren(...cards);
-      elCarregando?.classList.add('hidden');
-      elFallback?.classList.add('hidden');
-      elGrade.classList.remove('hidden');
-      elGrade.classList.add('grid', 'animar-entrada-suave');
+      if (!mostrarPosts(dados)) throw new Error('Sem publicações válidas');
+      salvarCache(dados);
     } catch {
-      mostrarFallback();
+      // Falhou ou demorou demais: tenta a última cópia salva; se não houver, mostra o convite.
+      if (!(cache && mostrarPosts(cache.dados))) mostrarFallback();
+    } finally {
+      window.clearTimeout(cronometro);
     }
   }
 
-  carregarPublicacoes();
+  // Só busca os posts quando a seção estiver perto de aparecer: não atrasa o carregamento inicial.
+  if (secao && 'IntersectionObserver' in window) {
+    const observador = new IntersectionObserver(
+      (entradas) => {
+        if (!entradas.some((entrada) => entrada.isIntersecting)) return;
+        observador.disconnect();
+        carregarPublicacoes();
+      },
+      { rootMargin: '600px 0px' }
+    );
+    observador.observe(secao);
+  } else {
+    carregarPublicacoes();
+  }
 </script>
-
-<style>
-  @keyframes entradaSuave {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .animar-entrada-suave {
-    animation: entradaSuave 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-</style>
