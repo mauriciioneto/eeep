@@ -14,7 +14,7 @@ const navegacao = [
 <header id="cabecalho-institucional" class="fixed inset-x-0 top-0 z-40 px-2 pt-3 transition-transform duration-300 ease-out will-change-transform sm:px-5 sm:pt-4">
   <div class="limite-pagina vidro-liquido overflow-hidden rounded-[3rem]">
     <div class="flex min-h-20 items-center justify-between gap-2 px-3 py-3 sm:gap-6 sm:px-7">
-      <div class="w-32 shrink-0 sm:w-auto">
+      <div class="w-40 shrink-0 sm:w-auto">
         <MarcaEscola />
       </div>
 
@@ -34,13 +34,14 @@ const navegacao = [
       </nav>
 
       <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
-        <a class="botao-principal min-h-10 whitespace-nowrap px-3.5 py-2 sm:min-h-11 sm:px-5 sm:py-2.5" href="https://aluno.seduc.ce.gov.br/" target="_blank" rel="noopener noreferrer">Área do aluno</a>
+        <a class="botao-principal hidden min-h-10 whitespace-nowrap px-3.5 py-2 lg:inline-flex lg:min-h-11 lg:px-5 lg:py-2.5" href="https://aluno.seduc.ce.gov.br/" target="_blank" rel="noopener noreferrer">Área do aluno</a>
         <button id="botao-menu-institucional" class="grid size-10 shrink-0 place-items-center rounded-xl border border-tinta/15 transition duration-300 ease-out hover:bg-papel sm:size-11 lg:hidden" type="button" aria-expanded="false" aria-controls="menu-institucional" aria-label="Abrir menu"><Menu id="icone-abrir" size={21} /><X id="icone-fechar-menu" class="hidden" size={21} /></button>
       </div>
     </div>
 
     <nav id="menu-institucional" class="hidden border-t border-tinta/10 bg-transparent px-4 py-4 text-tinta lg:hidden" aria-label="Navegação para celular">
       <div class="grid gap-1.5">{navegacao.map((item) => <a class="flex min-h-12 items-center rounded-xl border border-transparent px-3 font-bold text-tinta/85 transition duration-200 ease-out hover:border-verde-700/15 hover:bg-white/35 hover:pl-4 hover:text-verde-950" href={item.destino}>{item.texto}</a>)}</div>
+      <a class="botao-principal mt-3 flex w-full" href="https://aluno.seduc.ce.gov.br/" target="_blank" rel="noopener noreferrer">Área do aluno</a>
     </nav>
   </div>
 </header>

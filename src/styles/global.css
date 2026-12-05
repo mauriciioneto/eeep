@@ -147,17 +147,16 @@ html[data-reduce-motion="true"] *::after {
   .vidro-liquido {
     background: linear-gradient(
       135deg,
-      rgba(255, 255, 255, 0.65) 0%,
-      rgba(255, 255, 255, 0.40) 100%
+      rgba(247, 251, 250, 0.92) 0%,
+      rgba(231, 241, 239, 0.86) 100%
     );
-    backdrop-filter: blur(28px) saturate(190%);
-    -webkit-backdrop-filter: blur(28px) saturate(190%);
+    backdrop-filter: blur(18px) saturate(135%);
+    -webkit-backdrop-filter: blur(18px) saturate(135%);
     border: none !important;
     box-shadow: 
-      0 20px 50px rgba(7, 59, 49, 0.12),
+      0 16px 38px rgba(7, 59, 49, 0.14),
       0 2px 8px rgba(0, 0, 0, 0.04),
-      inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.95),
-      inset 0 -1px 2px 0 rgba(255, 255, 255, 0.25);
+      inset 0 1px 1px 0 rgba(255, 255, 255, 0.8);
   }
 
   /* Pílula flutuante líquida para o item ativo do menu */
