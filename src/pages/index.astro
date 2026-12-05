@@ -6,6 +6,8 @@ import AcessosInstitucionais from '@componentes/AcessosInstitucionais.astro';
 import ConteudoInstitucional from '@componentes/ConteudoInstitucional.astro';
 import ComunidadeInstitucional from '@componentes/ComunidadeInstitucional.astro';
 import Rodape from '@componentes/Rodape.astro';
+
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 ---
 
 <LayoutPrincipal titulo="EEEP Giselda Teixeira" descricao="Portal institucional da EEEP Giselda Teixeira: educação, oportunidades e acesso rápido à vida escolar.">
@@ -13,7 +15,7 @@ import Rodape from '@componentes/Rodape.astro';
   <main id="conteudo">
     <section id="inicio" class="relative overflow-hidden bg-verde-950">
       <img
-        src="/assets/fotos/foto-escola.webp"
+        src={`${base}assets/fotos/foto-escola.webp`}
         alt="Fachada da Escola Estadual de Educação Profissional Maria Giselda Coelho Teixeira"
         width="1920"
         height="1080"

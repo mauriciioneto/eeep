@@ -41,6 +41,28 @@ git commit -m "Ajusta texto da seção Vida na escola"
 git push
 ```
 
+## Publicação de testes (GitHub Pages)
+
+O repositório está preparado para publicar automaticamente a versão de testes em:
+
+`https://mauriciioneto.github.io/eeep/`
+
+Todo `git push` enviado para a branch `main` gera uma nova versão do site. O andamento pode ser acompanhado na aba **Actions** do repositório no GitHub, pelo fluxo **Publicar no GitHub Pages**.
+
+Na primeira publicação, caso o GitHub solicite uma confirmação, abra **Settings → Pages** e escolha **GitHub Actions** como fonte de publicação. Depois disso, as atualizações serão automáticas.
+
+## Quando houver domínio oficial
+
+Antes de divulgar o domínio definitivo, faça esta alteração em uma atualização própria. Ela garante que imagens, ícones, favicon e prévias de compartilhamento continuem funcionando fora do endereço de testes.
+
+1. Defina o domínio oficial em `astro.config.mjs`, usando `site: 'https://www.seu-dominio.gov.br'` e `base: '/'`.
+2. Crie o arquivo `public/CNAME` com apenas o domínio escolhido, por exemplo: `www.seu-dominio.gov.br`.
+3. No GitHub, abra **Settings → Pages → Custom domain**, informe o mesmo domínio e ative **Enforce HTTPS** assim que o certificado ficar disponível.
+4. No provedor de domínio, configure o DNS solicitado pelo GitHub Pages e aguarde a propagação.
+5. Faça `npm run build`, confira o site e envie as alterações com `git push`.
+
+> Importante: não crie o arquivo `CNAME` nem troque o `base` antes de o domínio oficial existir. Enquanto ele não estiver configurado no DNS, o endereço de testes continua sendo o link correto para avaliação.
+
 ## Informações ainda necessárias
 
 - Cursos técnicos oferecidos pela escola

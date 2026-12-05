@@ -1,6 +1,8 @@
 ---
 import { Accessibility, BookOpen, BriefcaseBusiness, Calculator, CalendarDays, Clock3, Compass, FlaskConical, GraduationCap, Grid2X2, HardHat, Languages, Library, Mic, Monitor, ShieldCheck, Utensils } from '@lucide/astro';
 
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+
 const estrutura = [
   { titulo: 'Laboratório de informática', descricao: 'Computadores para aulas práticas de tecnologia.', Icone: Monitor },
   { titulo: 'Laboratório de física', descricao: 'Experimentos de mecânica, eletricidade e óptica.', Icone: FlaskConical },
@@ -16,10 +18,10 @@ const estrutura = [
 ];
 
 const cursos = [
-  { titulo: 'Administração', descricao: 'Formação em gestão, negócios, organização de processos e empreendedorismo.', aprende: 'Gestão financeira, marketing, pessoas e processos organizacionais.', atua: 'Empresas, comércio, serviços e iniciativas empreendedoras.', imagem: '/assets/cursos/administracao-900.webp', Icone: BriefcaseBusiness, cor: 'text-azul', fundoIcone: 'bg-azul-claro' },
-  { titulo: 'Guia de Turismo', descricao: 'Formação em cultura, hospitalidade, orientação de visitantes e experiências turísticas.', aprende: 'Roteiros, patrimônio cultural, atendimento e hospitalidade.', atua: 'Agências, meios de hospedagem, eventos e atrativos turísticos.', imagem: '/assets/cursos/guia-turismo-900.webp', Icone: Compass, cor: 'text-verde-700', fundoIcone: 'bg-verde-100' },
-  { titulo: 'Segurança Cibernética', descricao: 'Formação em tecnologia, proteção de sistemas, redes e segurança da informação.', aprende: 'Redes, proteção de dados, sistemas e práticas de segurança digital.', atua: 'Suporte de TI, redes, proteção de dados e segurança da informação.', imagem: '/assets/cursos/seguranca-cibernetica-900.webp', Icone: ShieldCheck, cor: 'text-[#a56b00]', fundoIcone: 'bg-[#fff3bd]' },
-  { titulo: 'Segurança do Trabalho', descricao: 'Formação em prevenção de riscos, saúde ocupacional e segurança nos ambientes de trabalho.', aprende: 'Prevenção de riscos, normas, saúde ocupacional e primeiros cuidados.', atua: 'Indústrias, empresas, obras, serviços e setores de prevenção.', imagem: '/assets/cursos/seguranca-trabalho-900.webp', Icone: HardHat, cor: 'text-[#c63226]', fundoIcone: 'bg-[#ffe5e1]' },
+  { titulo: 'Administração', descricao: 'Formação em gestão, negócios, organização de processos e empreendedorismo.', aprende: 'Gestão financeira, marketing, pessoas e processos organizacionais.', atua: 'Empresas, comércio, serviços e iniciativas empreendedoras.', imagem: `${base}assets/cursos/administracao-900.webp`, Icone: BriefcaseBusiness, cor: 'text-azul', fundoIcone: 'bg-azul-claro' },
+  { titulo: 'Guia de Turismo', descricao: 'Formação em cultura, hospitalidade, orientação de visitantes e experiências turísticas.', aprende: 'Roteiros, patrimônio cultural, atendimento e hospitalidade.', atua: 'Agências, meios de hospedagem, eventos e atrativos turísticos.', imagem: `${base}assets/cursos/guia-turismo-900.webp`, Icone: Compass, cor: 'text-verde-700', fundoIcone: 'bg-verde-100' },
+  { titulo: 'Segurança Cibernética', descricao: 'Formação em tecnologia, proteção de sistemas, redes e segurança da informação.', aprende: 'Redes, proteção de dados, sistemas e práticas de segurança digital.', atua: 'Suporte de TI, redes, proteção de dados e segurança da informação.', imagem: `${base}assets/cursos/seguranca-cibernetica-900.webp`, Icone: ShieldCheck, cor: 'text-[#a56b00]', fundoIcone: 'bg-[#fff3bd]' },
+  { titulo: 'Segurança do Trabalho', descricao: 'Formação em prevenção de riscos, saúde ocupacional e segurança nos ambientes de trabalho.', aprende: 'Prevenção de riscos, normas, saúde ocupacional e primeiros cuidados.', atua: 'Indústrias, empresas, obras, serviços e setores de prevenção.', imagem: `${base}assets/cursos/seguranca-trabalho-900.webp`, Icone: HardHat, cor: 'text-[#c63226]', fundoIcone: 'bg-[#ffe5e1]' },
 ];
 ---
 
